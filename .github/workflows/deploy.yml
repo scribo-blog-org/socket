@@ -96,7 +96,7 @@ jobs:
             cd /srv/scribo/infra
             ./scribo pull "$STACK" "$SERVICE"
             ./scribo up "$STACK" "$SERVICE"
-            docker image prune -f
+            ./scribo prune
             for attempt in $(seq 1 36); do
               health=$(docker inspect -f '{{.State.Health.Status}}' "$STACK-$SERVICE" 2>/dev/null || echo missing)
               if [ "$health" = healthy ]; then
